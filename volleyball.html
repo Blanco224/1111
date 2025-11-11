@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SpikeHub｜排球專題</title>
+  <style>
+    :root{
+      --accent:#ff7a59; --dark:#0f1724; --muted:#6b7280; --glass: rgba(255,255,255,0.06);
+      --card: #ffffff;
+    }
+    *{box-sizing:border-box}
+    body{font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; margin:0; color:var(--dark); background:linear-gradient(180deg,#fbfbfd 0%, #f3f6ff 100%);} 
+    header{background:var(--card); padding:14px 20px; box-shadow:0 2px 8px rgba(16,24,40,0.06); position:sticky; top:0; z-index:40}
+    .container{max-width:1100px;margin:0 auto}
+    nav{display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:44px;height:44px;background:var(--accent); color:white;border-radius:8px;display:grid;place-items:center;font-weight:700}
+    .navlinks{display:flex; gap:12px}
+    .navlinks a{padding:8px 12px; text-decoration:none; color:var(--dark); border-radius:8px}
+    .navlinks a.active{background:var(--accent); color:white}
+    main{padding:36px 16px}
+
+    /* hero */
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:24px; align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8)); padding:28px; border-radius:14px; box-shadow:0 6px 30px rgba(16,24,40,0.06)}
+    .kicker{color:var(--accent); font-weight:700}
+    h1{margin:6px 0 8px; font-size:28px}
+    p.lead{color:var(--muted); margin:0 0 16px}
+    .cta{display:inline-block; background:var(--accent); color:white; padding:10px 14px; border-radius:10px; text-decoration:none}
+
+    /* cards */
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px}
+    .card{background:white; padding:16px; border-radius:12px; box-shadow:0 2px 12px rgba(16,24,40,0.04)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* subpage */
+    .subpage{display:none}
+    .show{display:block}
+    .tips-list{display:grid; gap:12px}
+    .drill{display:flex; gap:12px; align-items:flex-start}
+    .drill img{width:140px;height:88px;object-fit:cover;border-radius:8px}
+
+    /* footer */
+    footer{padding:20px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .grid3{grid-template-columns:repeat(1,1fr)}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" role="banner">
+      <nav>
+        <div class="brand">
+          <div class="logo">S</div>
+          <div>
+            <div style="font-weight:700">SpikeHub</div>
+            <div style="font-size:12px;color:var(--muted)">排球資訊與訓練專頁</div>
+          </div>
+        </div>
+        <div class="navlinks" role="navigation" aria-label="主要導覽">
+          <a href="#" data-link="home" class="active">首頁</a>
+          <a href="#" data-link="volley">副頁面：排球介紹</a>
+          <a href="#" data-link="contact">聯絡我們</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 首頁 -->
+    <section id="home" class="page show">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="kicker">專業．熱血．社群</div>
+          <h1>歡迎來到 SpikeHub — 你的排球起點</h1>
+          <p class="lead">從基礎動作到進階戰術，我們提供教學、訓練計畫、球隊資源與比賽資訊。無論你是社團新手或校隊主力，都能在這裡找到實用的內容。</p>
+          <a class="cta" onclick="navigateTo('volley')">前往排球介紹</a>
+
+          <div class="grid3" style="margin-top:20px">
+            <div class="card">
+              <div class="small">訓練計畫</div>
+              <h3>提升彈跳力 8 週計畫</h3>
+              <p class="small">針對排球攻擊與攔網，設計的循序漸進跳躍訓練。</p>
+            </div>
+            <div class="card">
+              <div class="small">技巧教學</div>
+              <h3>接發球與防守要領</h3>
+              <p class="small">擺位、手型與溝通，幫助你少失誤、穩定接球。</p>
+            </div>
+            <div class="card">
+              <div class="small">戰術</div>
+              <h3>基礎進攻與防守佈局</h3>
+              <p class="small">從 6-2 到 5-1，理解每個位置的連動。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside style="text-align:center">
+          <div class="card" style="padding:18px">
+            <h4>下一場社團練習</h4>
+            <p class="small">時間：每週二 19:00 - 21:00</p>
+            <p class="small">地點：體育館 B</p>
+            <button class="cta" style="margin-top:8px" onclick="alert('已加入提醒！')">加入提醒</button>
+          </div>
+          <div style="height:18px"></div>
+          <div class="card small">
+            <div>最新消息：</div>
+            <ul style="margin:8px 0 0 18px">
+              <li>校內聯賽報名截止 12/1</li>
+              <li>暑期集訓影片放送</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 排球介紹副頁面 -->
+    <section id="volley" class="page subpage">
+      <div class="card">
+        <h2>排球入門與進階指南</h2>
+        <p class="small">這一頁彙整基礎動作、場上位置與訓練重點，搭配範例影片、練習菜單與常見錯誤說明。</p>
+
+        <h3 style="margin-top:18px">基礎動作</h3>
+        <div class="tips-list">
+          <div class="card drill">
+            <div style="flex:1">
+              <strong>發球（Serve）</strong>
+              <p class="small">發球分為「下手發球」與「上手發球（跳發球）」。注意擊球點與身體重心。</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="發球示意">
+          </div>
+
+          <div class="card drill">
+            <div style="flex:1">
+              <strong>傳球（Set）</strong>
+              <p class="small">手型呈三角形，使用腳趾和膝蓋來調整高度與落點，目標為幫助攻擊者順利攻擊。</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="傳球示意">
+          </div>
+
+          <div class="card drill">
+            <div style="flex:1">
+              <strong>攻擊（Spike / Attack）</strong>
+              <p class="small">跑動節奏、起跳與手臂揮擊軌跡是關鍵。練習跨步起跳與空中的時間點。</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="攻擊示意">
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px">8 週訓練模板（範例）</h3>
+        <ol>
+          <li>第 1-2 週：基本體能、核心與靈活度（每週 3 次）</li>
+          <li>第 3-4 週：彈跳訓練與技術分解（每週 3 次）</li>
+          <li>第 5-6 週：對抗練習、位置訓練（每週 3-4 次）</li>
+          <li>第 7-8 週：模擬比賽、恢復與影片回顧（每週 2-3 次）</li>
+        </ol>
+
+        <h3 style="margin-top:18px">常見錯誤與修正</h3>
+        <ul>
+          <li>起跳前重心未前傾 → 練習跨步預備與向前壓力</li>
+          <li>傳球手型鬆散 → 練習牆上傳球、增加手指力量</li>
+          <li>攔網時間判斷晚 → 觀察助跑與攻擊節奏，提前預判</li>
+        </ul>
+      </div>
+
+      <div style="height:18px"></div>
+      <div class="card">
+        <h3>常見問題 Q&A</h3>
+        <details>
+          <summary>我該怎麼開始找隊友練習？</summary>
+          <p class="small">可從學校社團、運動中心公告或校內社群貼文開始，並主動提出固定練習時間。</p>
+        </details>
+        <details>
+          <summary>如何快速提升發球穩定度？</summary>
+          <p class="small">每天練習 50 次下手發球，注意落點穩定與步伐一致性，再逐步練習跳發球。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 聯絡 -->
+    <section id="contact" class="page subpage">
+      <div class="card">
+        <h2>聯絡我們</h2>
+        <p class="small">有教學、團隊合作或合作提案歡迎填寫下方表單。</p>
+        <form onsubmit="event.preventDefault(); alert('已送出，感謝！'); this.reset();">
+          <div style="display:grid; gap:8px; max-width:540px">
+            <input type="text" name="name" placeholder="姓名（必填）" required style="padding:10px;border-radius:8px;border:1px solid #e5e7eb">
+            <input type="email" name="email" placeholder="電子郵件（必填）" required style="padding:10px;border-radius:8px;border:1px solid #e5e7eb">
+            <textarea name="message" rows="6" placeholder="訊息內容" style="padding:10px;border-radius:8px;border:1px solid #e5e7eb"></textarea>
+            <button class="cta" type="submit">送出</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© 2025 SpikeHub — 排球愛好者聚集地</small>
+    </div>
+  </footer>
+
+  <script>
+    // 簡單 SPA 導覽
+    const links = document.querySelectorAll('[data-link]');
+    const pages = document.querySelectorAll('.page');
+    function navigateTo(name){
+      pages.forEach(p => p.classList.remove('show'));
+      document.getElementById(name).classList.add('show');
+      links.forEach(a => a.classList.remove('active'));
+      document.querySelector('[data-link="'+name+'"]')?.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    links.forEach(a=>{
+      a.addEventListener('click', (e)=>{ e.preventDefault(); navigateTo(a.dataset.link); })
+    });
+
+    // 預設顯示首頁
+    navigateTo('home');
+  </script>
+</body>
+</html>

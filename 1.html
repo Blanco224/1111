@@ -1,0 +1,43 @@
+<html>
+<head>
+    <style>
+        
+    </style>
+    <title>個人名片</title>
+</head>
+<body align="center">
+    <!--第一題-->
+    <table border="1" align="center">
+        <tr>
+            <td>
+                <img src="123.jpg" alt="頭貼">
+                <h3>王小明</h3>
+                前端工程師<br>
+                123@mail.com<br>
+            </td>
+        </tr>
+    </table>
+    <hr>
+
+    <!--第二題-->
+    <h1>簡單加法計算</h1>
+        <input type="number"  placeholder="輸入數字1" id="num1">
+        <input type="number"  placeholder="輸入數字2" id="num2">
+        <!--<input type="submit" value="計算加總">-->
+        <button onclick="document.getElementById('Sum').textContent = parseInt(num1.value) + parseInt(num2.value)">加總</button>
+        <p id="Sum"></p>
+    <hr>
+
+    <!--第三題-->
+    <h1>顏色小方塊</h1>
+    <table id="colorBox" style="background-color:wheat; width: 150px;height: 150px;text-align: center;">
+        <tr>
+            <td>
+                顏色
+            </td>
+        </tr>
+        <input type="color" id="cololPicker" oninput="document.getElementById('colorBox').style.backgroudColor=document.getElementById">
+    </table>
+    
+</body>
+</html>
